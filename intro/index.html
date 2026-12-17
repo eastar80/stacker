@@ -142,6 +142,23 @@
   .shots a { display: block; border-radius: 26px; }
   .shots figcaption { margin-top: 14px; font-size: 15px; color: var(--dim); }
   .shots figcaption b { display: block; color: var(--ink); font-size: 17px; }
+  .dots { display: none; }
+  .onlyPhone { display: none; }
+  @media (max-width: 759px) {
+    /* 휴대폰에서는 앱 장터의 미리보기처럼 옆으로 넘긴다 — 세로가 길어지지 않고 화면끼리 견주기 쉽다.
+       화면 양끝까지 넓혀 다음 장이 살짝 보이게 한다(넘길 수 있다는 단서). */
+    .onlyPhone { display: inline; }
+    .shots {
+      display: flex; gap: 16px; margin-inline: -20px; padding: 4px 20px 6px;
+      overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px;
+      overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .shots::-webkit-scrollbar { display: none; }
+    .shots figure { flex: 0 0 min(72vw, 300px); max-width: none; margin: 0; scroll-snap-align: center; }
+    .dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+    .dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(238,241,248,.25); transition: background .2s; }
+    .dots i.on { background: var(--gold); }
+  }
 
   /* ---------- 시작하기 ---------- */
   .start { text-align: center; background: linear-gradient(0deg, #1b1830 0%, var(--bg) 100%); }
@@ -232,8 +249,8 @@
 <section aria-labelledby="shotTitle">
   <div class="wrap">
     <h2 id="shotTitle">실제 게임은 이렇게 생겼어요</h2>
-    <p class="lead">사진을 누르면 크게 볼 수 있어요. 화면 속 이름과 점수는 예시예요.</p>
-    <div class="shots">
+    <p class="lead"><span class="onlyPhone">옆으로 넘겨 보세요. </span>사진을 누르면 크게 볼 수 있어요. 화면 속 이름과 점수는 예시예요.</p>
+    <div class="shots" id="shots">
       <figure>
         <a class="phone" href="screens/start.webp" data-intro-shot="시작 화면">
           <img src="screens/start.webp" width="780" height="1688" loading="lazy" alt="시작 화면. 쉬움, 보통, 어려움, 극한 단계 버튼과 배경음악 세 곡, 그 아래 전체 랭킹이 보여요.">
@@ -253,6 +270,7 @@
         <figcaption><b>내 순위를 확인해요</b>이름을 남기면 단계별 전체 랭킹에 올라가요. 점수순과 콤보순으로 볼 수 있어요.</figcaption>
       </figure>
     </div>
+    <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   </div>
 </section>
 
@@ -489,6 +507,17 @@
 
   size(); fresh();
   requestAnimationFrame(frame);
+})();
+
+// 가로로 넘기는 화면 목록 — 지금 가운데 온 장을 점으로 알려 준다
+(() => {
+  const box = document.getElementById('shots'), dots = [...document.getElementById('dots').children];
+  const figs = [...box.children];
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) dots.forEach((d, i) => d.classList.toggle('on', figs[i] === e.target));
+  }), { root: box, threshold: 0.6 });
+  figs.forEach(f => io.observe(f));
 })();
 </script>
 </body>
