@@ -1,0 +1,29 @@
+/* Override the three --intro-* variables on the page to match the product. */
+.intro-tools {
+  box-sizing: border-box;
+  color: var(--intro-ink, #191923);
+  background: var(--intro-paper, #fff);
+  border: 0; border-radius: 1.2rem;
+  width: fit-content; max-width: min(94vw, 72rem);
+  max-height: 94vh; max-height: 94dvh;
+  overflow: auto; padding: 1rem; text-align: center;
+  font: inherit; box-shadow: 0 1.2rem 4rem #12111e33;
+}
+.intro-tools::backdrop {background: rgb(10 10 21 / 72%)}
+.intro-tools > :is(header,footer) {
+  position: static; display: flex; flex-wrap: wrap; align-items: center;
+  gap: .65rem; justify-content: space-between; padding: 0;
+  color: inherit; background: transparent; width: auto; border: 0;
+}
+.intro-tools > header {margin-bottom: .75rem}
+.intro-tools > footer:not(:empty) {margin-top: .75rem}
+.intro-tools button {
+  min-height: 44px; padding: .5rem .8rem; cursor: pointer;
+  background: transparent; color: inherit; border: 1px solid;
+  border-radius: .65rem; font: inherit;
+}
+.intro-tools :focus-visible {outline: 3px solid var(--intro-accent, #6553db); outline-offset: 2px}
+.intro-tools img {display: block; margin: auto; max-width: 100%; height: auto; max-height: 63vh; max-height: 63dvh; object-fit: contain}
+.intro-tools input {box-sizing: border-box; font: inherit; width: min(24rem, 76vw); min-height: 44px; padding: .5rem}
+.intro-tools [role="status"] {margin: .75rem 0 0; font-size: .94rem; color: inherit; overflow-wrap: anywhere}
+.intro-tools [role="status"]:empty {margin: 0}
